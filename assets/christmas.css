@@ -57,11 +57,11 @@ a {color:var(--pine);text-underline-offset:3px}
   padding:calc(6px + var(--top)) calc(var(--edge) + 6px) 42px;
 }
 .town,.holiday-snow {position:absolute;inset:0;pointer-events:none;z-index:-1}
-.town {background:url("winter.svg?v=0.0.41") right bottom / min(99%, 391px) auto no-repeat}
-.town[data-lights="1"] {background-image:url("winter.svg?v=0.0.41#lights-1")}
-.town[data-lights="2"] {background-image:url("winter.svg?v=0.0.41#lights-2")}
-.town[data-lights="3"] {background-image:url("winter.svg?v=0.0.41#lights-3")}
-.town[data-lights="4"] {background-image:url("winter.svg?v=0.0.41#lights-4")}
+.town {background:url("winter.svg?v=0.0.42") right bottom / min(99%, 391px) auto no-repeat}
+.town[data-lights="1"] {background-image:url("winter.svg?v=0.0.42#lights-1")}
+.town[data-lights="2"] {background-image:url("winter.svg?v=0.0.42#lights-2")}
+.town[data-lights="3"] {background-image:url("winter.svg?v=0.0.42#lights-3")}
+.town[data-lights="4"] {background-image:url("winter.svg?v=0.0.42#lights-4")}
 .holiday-snow i {
   position:absolute;left:var(--x);top:-6px;width:var(--size);height:var(--size);
   border-radius:50%;background:#fffef6;box-shadow:0 0 5px #fff9;
@@ -121,27 +121,24 @@ h1 {font-size:clamp(29px,7.7vw,38px);line-height:1.2;letter-spacing:.035em;color
 }
 #routePlan .icon,#undoLast .icon,#mapUndo .icon {width:17px;height:17px}
 #undoLast {margin-left:auto;font-size:13px}
-#leg {position:relative;padding:2px 0 3px 27px}
-#leg::before {
-  position:absolute;content:"";left:8px;top:-9px;bottom:-9px;border-left:2px dotted #b8c9bd;
-}
+/* The departure tip and the latest check-in share the same row. */
+.start-tip {display:flex;align-items:center;gap:7px;min-height:44px;font-size:14px;color:var(--sub)}
+.start-tip .icon {width:18px;color:var(--pine)}
+#lastStop:not([hidden]) + .start-tip {display:none}
 .advice,.target-label,.where {display:flex;align-items:center;gap:8px}
-.advice {
-  width:fit-content;padding:6px 12px 6px 9px;line-height:24px;gap:6px;
-  font-weight:600;font-size:15px;color:#095a45;background:#eaf3e9;border-radius:10px;
-}
-.advice .icon {width:21px;height:21px}
-#legDistance {font-size:18px;line-height:1;font-weight:750;white-space:nowrap}
-#legMode {display:inline-block;white-space:nowrap}
-#legMode::before {content:"";display:inline-block;margin:0 10px;height:.95em;vertical-align:-.08em;border-left:1px solid #a0bcaa}
 .target-label {min-height:37px;font-size:15px;font-weight:700;color:var(--cranberry)}
-.target-label .icon {fill:currentColor;width:18px;height:18px;stroke-width:1.6}
+.target-label > .icon {fill:currentColor;width:18px;height:18px;stroke-width:1.6}
+#journeyNextLabel {flex:none}
 .holly {width:34px;height:24px;margin-left:auto}
-#leg:not([hidden]) + .target-label .icon {display:none}
-#leg:not([hidden]) + .target-label::before {
-  content:"";width:10px;height:10px;margin:0 5px 0 4px;border-radius:50%;
-  background:currentColor;box-shadow:0 0 0 2px var(--card),0 0 0 4px currentColor;
+#leg:not([hidden]) + .holly {display:none}
+.advice {
+  margin-left:auto;padding:5px 10px;line-height:24px;gap:5px;
+  font-weight:600;font-size:14px;color:#095a45;background:#eaf3e9;border-radius:10px;
 }
+.advice .icon {width:19px;height:19px}
+#legDistance {font-size:17px;line-height:1;font-weight:750;white-space:nowrap}
+#legMode {display:inline-block}
+#legMode::before {content:"";display:inline-block;margin:0 7px;height:.95em;vertical-align:-.08em;border-left:1px solid #a0bcaa}
 .destination {width:100%;text-align:left;gap:11px;justify-content:flex-start;min-height:49px;margin:3px 0 12px}
 #stopNumber {
   display:grid;place-items:center;flex:none;width:48px;height:48px;background:var(--ink);
@@ -150,10 +147,10 @@ h1 {font-size:clamp(29px,7.7vw,38px);line-height:1.2;letter-spacing:.035em;color
 .destination strong {font-size:clamp(22px,7.25vw,30px);font-weight:750;line-height:1.25;text-wrap:pretty}
 .destination strong.long-name {font-size:clamp(19px,5vw,22px);line-height:1.2}
 .destination .icon {margin-left:auto;color:#7d9388}
-.where {font-size:16px;color:#40574e;align-items:flex-start;margin-top:5px;line-height:1.45}
+.where {font-size:16px;color:#40574e;align-items:flex-start;margin-top:5px;line-height:23.2px}
 .where .icon {margin-top:3px;color:#527767;width:18px;height:18px}
-#nextAddress.long-address {font-size:clamp(14px,3.75vw,16px);line-height:23.2px}
-.gate {font-size:18px;font-weight:650;color:var(--ink)}
+#nextAddress.long-address {font-size:clamp(14px,3.75vw,16px)}
+.gate {font-size:18px;line-height:1.45;font-weight:650;color:var(--ink)}
 .gate .icon {color:inherit;margin-top:4px}
 .gate small {font-size:14px;line-height:1.25;font-weight:500;color:var(--sub)}
 .map-journey-actions,.restart-actions,.route-primary-actions,.navigation-apps,.navigation-web,.title-actions {
@@ -211,20 +208,19 @@ h2 {font-size:18px;font-weight:700;line-height:1.3}
   gap:6px;font-size:13px;color:var(--sub);min-height:44px;
 }
 .lights-hint .icon {width:15px;height:15px;fill:#f7d888;color:#a87b2c}
-@media (max-width:400px) {
-  .advice {font-size:14px;padding-inline:8px;gap:5px}
-  #legMode::before {margin-inline:6px}
-  #legDistance {font-size:17px}
+@media (max-width:420px) {
+  .advice {font-size:13px;padding-inline:7px;gap:4px}
+  #legMode::before {margin-inline:4px}
+  #legDistance {font-size:16px}
+  .target-label {font-size:14px;gap:5px}
   .destination strong.medium-name {font-size:clamp(21px,6.5vw,26px)}
 }
 @media (max-width:360px) {
   :root {--gutter:14px;--edge:12px}
   .brand {gap:5px;font-size:13px}
   .badge-art {width:21px}
-  #routePlan,.advice,.stamp-circle,.gate small {font-size:13px}
-  #legDistance {font-size:16px}
-  .advice {padding-inline:7px;gap:4px}
-  #nextAddress.long-address {line-height:21.75px;font-size:clamp(13px,4vw,14px)}
+  #routePlan,.stamp-circle,.gate small,.start-tip {font-size:13px}
+  #nextAddress.long-address {font-size:clamp(13px,4vw,14px)}
   .last-line {gap:5px}
   .last-label,#undoLast {font-size:12px}
   #journeyCurrent {font-size:14px}
@@ -233,31 +229,20 @@ h2 {font-size:18px;font-weight:700;line-height:1.3}
   .map-journey-actions button {font-size:15px}
   .destination {gap:8px}
   #stopNumber {width:42px;height:42px;font-size:24px}
-  .where {font-size:15px}
+  .where {font-size:15px;line-height:21.75px}
   .gate {font-size:16px;line-height:24px}
   .passport {padding-inline:4px}
 }
+@media (max-width:374px) {
+  .target-label > .icon {display:none}
+  .advice .icon {width:17px;height:17px}
+  .advice {padding-inline:5px;gap:3px}
+}
 @media (max-width:329px) {
   #nextAddress.long-address {letter-spacing:-.03em}
+  .advice .icon {display:none}
 }
-@media (max-height:740px) and (max-width:839px) {
-  .sky-inner {padding-bottom:30px}
-  .town {background-size:min(92%,320px) auto}
-  .hero {padding-top:1px}
-  .hero p {margin:2px 0 7px}
-  .hero h1 {font-size:27px}
-  .task-actions {margin-top:12px;padding-top:12px}
-  .task-actions button {min-height:58px}
-  .ticket {padding-top:4px;padding-bottom:13px}
-  .dashboard {gap:3px;margin-top:-17px}
-  .target-label {min-height:30px}
-  .destination {margin:1px 0 6px}
-  .where {margin-top:3px}
-  .advice {padding-block:3px}
-  #stampCircles {margin-top:0;margin-bottom:4px}
-  .stamp-circle {min-height:35px}
-}
-@media (min-height:741px) and (min-width:420px) and (max-width:544px) {
+@media (min-height:801px) and (min-width:420px) and (max-width:544px) {
   .town {background-size:min(100%,415px) auto}
   .sky-inner {padding-bottom:54px}
 }
@@ -265,6 +250,65 @@ h2 {font-size:18px;font-weight:700;line-height:1.3}
   .town {right:-40px;background-size:440px auto;mask-image:linear-gradient(90deg,#000 82%,transparent)}
   .sky-inner {padding-bottom:60px}
   .hero p {font-size:16px;margin:8px 0 23px}
+}
+@media (max-width:839px) {
+  /* Keep space for both rows of numbers, including on phones with a home indicator. */
+  .journey-complete .last-line {margin-bottom:0;padding-bottom:0}
+  .completion-medal {display:flex;align-items:center;justify-content:center;gap:9px;margin-top:8px}
+  .flower-art {width:42px}
+}
+@media (max-height:800px) and (max-width:839px) {
+  .sky-inner {padding-bottom:30px}
+  .town {background-size:min(92%,320px) auto}
+  .hero {padding-top:1px}
+  .hero p {margin:2px 0 7px;font-size:14px}
+  .hero h1 {font-size:27px}
+  .task-actions {margin-top:12px;padding-top:12px}
+  .task-actions button {min-height:58px}
+  .ticket {padding-top:4px;padding-bottom:13px}
+  .dashboard {gap:3px;margin-top:-17px;padding-bottom:calc(6px + var(--safe))}
+  .target-label {min-height:30px}
+  .destination {margin:1px 0 6px}
+  .where {margin-top:3px}
+  .advice {padding-block:3px}
+  #stampCircles {margin-top:0;margin-bottom:4px}
+  .stamp-circle {min-height:36px;min-height:clamp(36px,5.6svh,43px)}
+  .completion-medal {margin-top:3px}
+  .flower-art {width:32px}
+  .lights-hint {min-height:36px}
+}
+@media (max-height:665px) and (max-width:839px) {
+  .sky-inner {padding-top:var(--top);padding-bottom:21px}
+  .town {background-size:min(87%,275px) auto;right:0}
+  .hero p {font-size:12px;margin:0 0 5px;line-height:16px}
+  .hero h1 {font-size:24px;margin-bottom:1px}
+  .task-actions {margin-top:8px;padding-top:9px}
+  .task-actions button {min-height:54px;gap:3px}
+  .ticket {padding-block:1px 10px}
+  .dashboard {margin-top:-12px;gap:0}
+  .passport {padding-top:0}
+  .lights-hint {min-height:30px}
+  .completion-medal {margin-top:2px}
+  .flower-art {width:28px}
+}
+@media (max-height:615px) and (max-width:839px) {
+  .hero p {display:none}
+  .hero h1 {margin-bottom:6px}
+  .town {background-size:min(86%,248px) auto}
+}
+@media (max-height:550px) and (max-width:839px) {
+  .hero {display:flex;align-items:center;gap:10px;padding-top:0}
+  .hero h1 {font-size:21px;margin-bottom:0}
+  #previewMap {font-size:14px;padding:0 10px}
+  .town {background-size:146px auto}
+  .sky-inner {padding-bottom:15px}
+  .task-actions {padding-top:7px;margin-top:6px}
+  .task-actions button {min-height:50px;gap:2px}
+  .task-actions .icon {height:19px}
+  .destination {margin-bottom:2px}
+  .where {margin-top:1px}
+  .completion-medal {margin-top:0}
+  .flower-art {width:25px}
 }
 @media (min-width:840px) {
   :root {--wide:1010px;--gutter:clamp(19px,2.4vw,26px)}
