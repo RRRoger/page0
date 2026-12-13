@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#083e35"><title>宁波银行 · 上刊点位地图</title><link rel="stylesheet" href="./assets/style.css?v=0.0.40"><!-- Third-party notices
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#083e35"><title>宁波银行 · 上刊点位地图</title><link rel="stylesheet" href="./assets/style.css?v=0.0.41"><!-- Third-party notices
 Leaflet 1.9.4
 
 BSD 2-Clause License
@@ -53,7 +53,7 @@ LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
---><link rel="stylesheet" href="./assets/christmas.css?v=0.0.40"></head><body class="simple-home">
+--><link rel="stylesheet" href="./assets/christmas.css?v=0.0.41"></head><body class="simple-home">
 <svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></symbol>
 <symbol id="i-locate" viewBox="0 0 24 24"><path d="M12 2v3m0 14v3M2 12h3m14 0h3M12 4a8 8 0 1 1 0 16 8 8 0 1 1 0-16M12 9a3 3 0 1 1 0 6 3 3 0 1 1 0-6"/></symbol>
@@ -71,6 +71,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 <symbol id="i-gate" viewBox="0 0 24 24"><path d="M4 21V4h13v17M2 21h20M8 21V8h5v13M17 9h3v12"/></symbol>
 <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1m-1 6h1m-1 6h1"/></symbol>
 <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+<symbol id="i-walk" viewBox="0 0 24 24"><circle fill="currentColor" cx="14" cy="3.25" r="2.25" stroke="none"/><path d="m4.8 13.4 1.6-4.8 5.5-2.2 3.4 4.2 3.8 1.8M12 6.8l-2 7.1-1.9 4.3-4 3.7M10 13.5l4.8 3.1 1.2 5.1"/></symbol>
+<symbol id="i-bike" viewBox="0 0 24 24"><circle cx="5" cy="16.5" r="4"/><circle cx="19" cy="16.5" r="4"/><path d="M5 16.5 9 9h7l-4.5 7.5H5M11.5 16.5 8 6H6m1-0.1h3M19 16.5 15 4h3.5L20 6"/></symbol>
+<symbol id="i-tick" viewBox="0 0 24 24"><path d="m5 12 4.8 4.8L19.5 7" stroke-width="2.8"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 .9-5.2 4.9 1.5 7-6.3-3.5-6.3 3.5 1.5-7L2 9.4l7-.9Z"/></symbol>
 </defs></svg>
 <header>
   <div class="sky">
@@ -79,7 +83,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       <div class="holiday-snow" aria-hidden="true"><i style="--x:0%;--t:9s;--delay:-0s;--size:2px"></i><i style="--x:37%;--t:10s;--delay:-1s;--size:3px"></i><i style="--x:74%;--t:11s;--delay:-2s;--size:4px"></i><i style="--x:11%;--t:12s;--delay:-3s;--size:2px"></i><i style="--x:48%;--t:13s;--delay:-4s;--size:3px"></i><i style="--x:85%;--t:14s;--delay:-5s;--size:4px"></i><i style="--x:22%;--t:15s;--delay:-6s;--size:2px"></i><i style="--x:59%;--t:9s;--delay:-7s;--size:3px"></i><i style="--x:96%;--t:10s;--delay:-8s;--size:4px"></i><i style="--x:33%;--t:11s;--delay:-9s;--size:2px"></i><i style="--x:70%;--t:12s;--delay:-10s;--size:3px"></i><i style="--x:7%;--t:13s;--delay:-0s;--size:4px"></i><i style="--x:44%;--t:14s;--delay:-1s;--size:2px"></i><i style="--x:81%;--t:15s;--delay:-2s;--size:3px"></i><i style="--x:18%;--t:9s;--delay:-3s;--size:4px"></i><i style="--x:55%;--t:10s;--delay:-4s;--size:2px"></i><i style="--x:92%;--t:11s;--delay:-5s;--size:3px"></i><i style="--x:29%;--t:12s;--delay:-6s;--size:4px"></i><i style="--x:66%;--t:13s;--delay:-7s;--size:2px"></i><i style="--x:3%;--t:14s;--delay:-8s;--size:3px"></i><i style="--x:40%;--t:15s;--delay:-9s;--size:4px"></i><i style="--x:77%;--t:9s;--delay:-10s;--size:2px"></i></div>
       <div class="brand">
         <svg viewBox="0 0 36 40" class="badge-art" aria-hidden="true"><path fill="#f5ca72" d="m18 0 1.7 3.8 4.1.4-3 2.8.9 4.2L18 9l-3.7 2.2.9-4.2-3-2.8 4.1-.4Z"/><path fill="#eff9f2" d="M18 10 8 21h5L5 29h6L2 37h32l-9-8h6l-8-8h5Z"/><path fill="#84c7ac" d="m18 10 2 11-8 5 7-1-7 8 11-2-5 6h16l-9-8h6l-8-8h5Z"/><circle fill="#e04d3b" cx="13" cy="25" r="2.6"/><circle fill="#f9bc56" cx="24" cy="32" r="2.3"/></svg><span class="bank">宁波银行</span><span class="product">上刊点位</span>
-        <span id="appVersion" aria-label="当前版本">0.0.40</span>
+        <span id="appVersion" aria-label="当前版本">0.0.41</span>
         <button id="snowControl" aria-label="圣诞飘雪" title="圣诞飘雪" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-snow"/></svg></button>
         <button id="refreshPage" aria-label="刷新网页" title="刷新网页"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg></button>
         <button id="settings" aria-label="查看地图说明"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16M8 4v6M16 14v6"/></svg></button>
@@ -87,20 +91,38 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       <div class="hero">
         <h1>点位打卡</h1>
         <p>上海<span>·</span>第三批</p>
-        <button id="previewMap" aria-controls="map"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>查看路线地图</button>
+        <button id="previewMap" aria-controls="map"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>路线地图</button>
       </div>
     </div>
   </div>
   <div class="dashboard">
     <section class="ticket" aria-label="当前行程">
-      <div class="target-label"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg><span id="journeyNextLabel"></span></div>
-      <button id="journeyNext" class="destination" aria-haspopup="dialog">
-        <span id="stopNumber"></span>
-        <strong id="journeyNextName" aria-live="polite"></strong><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg>
-      </button>
-      <div class="where"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span id="nextAddress"></span></div>
-      <div class="where gate"><svg class="icon" aria-hidden="true"><use href="#i-gate"/></svg><span id="nextGate"></span></div>
-      <div class="advice"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg><span id="journeyHint"></span></div>
+      <div class="itinerary">
+        <div id="lastStop" class="last-line" hidden>
+          <span class="last-mark"><svg class="icon" aria-hidden="true"><use href="#i-tick"/></svg></span>
+          <span class="last-label">上次打卡<span class="ticket-seal" aria-hidden="true">已打卡</span></span>
+          <strong id="journeyCurrent"></strong>
+          <button id="undoLast"><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg>撤销上次</button>
+        </div>
+        <div id="leg" hidden>
+          <div class="advice">
+            <svg class="icon" aria-hidden="true"><use id="legIcon" href="#i-walk"/></svg>
+            <span id="journeyHint">直线约 <strong id="legDistance"></strong> <span id="legMode"></span></span>
+          </div>
+        </div>
+        <div class="target-label">
+          <svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg><span id="journeyNextLabel"></span>
+          <svg viewBox="0 0 43 30" class="holly" aria-hidden="true"><path d="M21 19Q6 22 1 5l8 2 1-6 4 4 4-3 2 7 3-1-2 11" fill="#347b5e"/><path d="M6 7l16 13" stroke="#7db491" stroke-width="1.3"/><path d="M23 20q3-12 17-13l-4 5 6 3-6 3 2 4-7-1v3Z" fill="#136249"/><path d="m23 20 14-7" stroke="#7db491" stroke-width="1.3"/><g fill="#c03436"><circle cx="22" cy="17" r="5"/><circle cx="16" cy="23" r="5"/><circle cx="25" cy="25" r="4.7"/></g><g fill="#ffa08d"><circle cx="20" cy="15" r="1.5"/><circle cx="14" cy="21" r="1.5"/><circle cx="24" cy="23" r="1.5"/></g></svg>
+        </div>
+        <div id="nextStop">
+          <button id="journeyNext" class="destination" aria-haspopup="dialog">
+            <span id="stopNumber"></span>
+            <strong id="journeyNextName" aria-live="polite"></strong><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg>
+          </button>
+          <div class="where"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span id="nextAddress"></span></div>
+          <div class="where gate"><svg class="icon" aria-hidden="true"><use href="#i-gate"/></svg><span id="nextGate"></span></div>
+        </div>
+      </div>
       <div id="completionMedal" class="completion-medal red-flower" hidden role="img" aria-label="20站全部完成，奖励一朵小红花"><svg class="flower-art" viewBox="0 0 140 140" aria-hidden="true"><g fill="#e75457"><ellipse cx="70" cy="40" rx="22" ry="29"/><ellipse cx="70" cy="40" rx="22" ry="29" transform="rotate(60 70 70)"/><ellipse cx="70" cy="40" rx="22" ry="29" transform="rotate(120 70 70)"/><ellipse cx="70" cy="40" rx="22" ry="29" transform="rotate(180 70 70)"/><ellipse cx="70" cy="40" rx="22" ry="29" transform="rotate(240 70 70)"/><ellipse cx="70" cy="40" rx="22" ry="29" transform="rotate(300 70 70)"/></g><circle cx="70" cy="70" r="25" fill="#ffda83"/><path d="m60 70 7 7 14-15" fill="none" stroke="#9b5927" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><p class="flower-caption">奖励你一朵小红花</p></div>
       <div class="task-actions">
         <button id="restartJourney" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-restart"/></svg>从头开始</button>
@@ -112,13 +134,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     <section class="passport" aria-label="打卡进度">
       <div class="progress-head">
         <h2>打卡进度</h2><span id="journeyProgress" aria-live="polite"></span>
-        <button id="routePlan">查看全部路线<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+        <button id="routePlan">全部路线<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
       </div>
       <div id="stampCircles" role="list" aria-label="按路线顺序排列的20个打卡点"></div>
-      <div class="last-line">
-        <p id="journeyCurrent"></p>
-        <button id="undoLast" hidden><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg>撤销上次</button>
-      </div>
+      <p class="lights-hint"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span id="lightStatus" aria-live="polite"></span></p>
     </section>
   </div>
 <details id="pointSearch"><summary>搜索 / 筛选全部点位</summary><div class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg><input id="search" type="search" aria-label="搜索楼盘、地址或点位编号" placeholder="搜索楼盘、地址、编号"><button id="clearSearch" aria-label="清空搜索" hidden>清空</button></div><nav class="filters" aria-label="按区域筛选"></nav></details></header>
@@ -131,11 +150,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 <dialog class="config visit-route" id="visitRoute" aria-label="全部路线"><div class="route-dialog-head"><h2>全部路线</h2><button id="closeVisitRoute" class="text-button" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div><p id="routeSummary"></p><progress id="routeProgress" max="20" value="0" aria-label="路线打卡进度"></progress><p>距离为直线估算，2/3 和 18/19 号需分别打卡。</p><div class="route-primary-actions"><button id="routeNext" class="primary"></button><button id="routeOnMap" class="secondary"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>路线地图</button></div><ol id="routeStops" tabindex="0" aria-label="依次查看点位"></ol></dialog>
 
 <dialog class="config" id="navigationDialog" aria-label="打开地图"><h2>打开地图</h2><p id="navigationName"></p><p id="navigationAddress"></p><div class="navigation-apps"><a id="baiduApp" class="primary">百度地图 App</a><a id="amapApp" class="primary">高德地图 App</a></div><p id="navigationHint"></p><div class="navigation-web"><a id="baiduWeb" target="_blank" rel="noopener noreferrer">百度网页版</a><a id="amapWeb" target="_blank" rel="noopener noreferrer">高德网页版</a></div><button class="secondary" id="closeNavigation">返回</button></dialog>
-<dialog class="config" id="restartDialog" aria-label="从头开始"><h2>从头开始？</h2><p>将清空这 20 个点位的签到记录，从 18 号重新出发。此操作无法撤销。</p><div class="restart-actions"><button id="cancelRestart" class="secondary" autofocus>保留进度</button><button id="confirmRestart" class="primary">清空并重新开始</button></div></dialog><div id="checkinJoy" class="checkin-joy" role="status" aria-live="polite" hidden><div><strong id="joyTitle"></strong><p id="joyText"></p></div></div><div class="toast" id="toast" role="status"></div>
+<dialog class="config" id="restartDialog" aria-label="从头开始"><h2>从头开始？</h2><p>将清空这 20 个点位的签到记录，从 18 号重新出发。此操作无法撤销。</p><div class="restart-actions"><button id="cancelRestart" class="secondary" autofocus>保留进度</button><button id="confirmRestart" class="primary">清空并重新开始</button></div></dialog><div class="toast" id="toast" role="status"></div>
 <dialog id="finishCelebration" class="finish-celebration" aria-labelledby="finishTitle"><div class="finish-orbit" aria-hidden="true"><svg viewBox="0 0 240 240"><circle cx="120" cy="120" r="102"/><circle cx="120" cy="120" r="86"/><path d="m98 120 15 15 31-32"/></svg><strong>20</strong></div><h2 id="finishTitle">20 站，全线拿下。</h2><p class="finish-cheer">今天的你，真牛。</p><p class="finish-thanks">这一程，辛苦了。</p><button id="closeFinish">收下这份成就</button></dialog>
-<script src="./assets/vendor.js?v=0.0.40"></script>
-<script src="./assets/locations.js?v=0.0.40"></script>
-<script src="./assets/map-data.js?v=0.0.40"></script>
-<script src="./assets/app.js?v=0.0.40"></script>
-<script src="./assets/route-data.js?v=0.0.40"></script>
-<script src="./assets/route.js?v=0.0.40"></script></body></html>
+<script src="./assets/vendor.js?v=0.0.41"></script>
+<script src="./assets/locations.js?v=0.0.41"></script>
+<script src="./assets/map-data.js?v=0.0.41"></script>
+<script src="./assets/app.js?v=0.0.41"></script>
+<script src="./assets/route-data.js?v=0.0.41"></script>
+<script src="./assets/route.js?v=0.0.41"></script></body></html>

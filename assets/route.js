@@ -76,6 +76,39 @@ function journeyState(){
  const latest=completed.slice().sort((a,b)=>Date.parse(checkins[DATA.find(d=>d.n===b)['编号']])-Date.parse(checkins[DATA.find(d=>d.n===a)['编号']]))[0];
  return {completed,latest,next:ROUTE.order.find(n=>!isChecked(n))};
 }
+// Keep the gate on its own line if the address already ends with the exact gate name.
+function ticketAddress(point){
+ const address=point['地址'],gate=point['门的方位'];
+ const suffix=`（${gate}）`;
+ return gate && address.endsWith(suffix) ? address.slice(0,-suffix.length) : address;
+}
+
+function renderLeg(last,destination){
+ $('#lastStop').hidden=!last;
+ $('#journeyCurrent').textContent=last?`${last.n} 号 · ${last['楼盘名称']}`:'';
+ $('#undoLast').hidden=!last;
+ $('#leg').hidden=!last||!destination;
+ if(!last||!destination)return;
+ const meters=map.distance(last.coord,destination.coord);
+ const rounded=Math.round(meters);
+ $('#legDistance').textContent=formatDistance(meters);
+ $('#legMode').textContent=legAdvice(rounded);
+ $('#legIcon').setAttribute('href',rounded<=600?'#i-walk':'#i-bike');
+}
+
+function renderTree(count){
+ const groups=Math.floor(count/5);
+ $('.town').dataset.lights=groups;
+ const status=$('#lightStatus');
+ if(!count)status.textContent='每打卡 5 站，点亮一组圣诞彩灯';
+ else if(count===ROUTE.order.length)status.textContent='四组彩灯和树顶星星都亮了';
+ else if(count%5===0)status.textContent=`已点亮第 ${groups} 组圣诞彩灯`;
+ else {
+  const reward=['第一组彩灯','下一组彩灯','下一组彩灯','树顶星星'][groups];
+  status.textContent=`再打卡 ${5-count%5} 站，点亮${reward}`;
+ }
+}
+
 function renderJourney(){
  const {completed,latest,next}=journeyState();
  const destination=DATA.find(d=>d.n===next),last=DATA.find(d=>d.n===latest);
@@ -95,19 +128,29 @@ function renderJourney(){
   button.setAttribute('aria-label',button.title+'，'+(done?'已打卡':n===next?'下一站':'待打卡'));
  }
  $('#journeyProgress').innerHTML=`<b>${completed.length}</b> / 20`;
- $('#journeyCurrent').textContent=last?`上次打卡  ${latest} 号 · ${last['楼盘名称']}`:'按路线顺序排列，点击编号查看详情';
+ renderLeg(last,destination);
+ renderTree(completed.length);
  $('#journeyNextLabel').textContent=destination?(completed.length?'下一站':'第一站'):'全部完成';
  $('#journeyNext').disabled=!destination;
  if(destination)$('#journeyNext').setAttribute('aria-label',`查看 ${next} 号 ${destination['楼盘名称']}详情`);
  else $('#journeyNext').removeAttribute('aria-label');
  $('#stopNumber').textContent=next??'';
  $('#journeyNextName').textContent=destination?destination['楼盘名称']:'20 站，全线拿下。';
- $('#nextAddress').textContent=destination?`${destination['区域']}区 · ${destination['地址']}`:'这一程，辛苦了。打卡记录已保存。';
- $('#nextGate').textContent=destination?gateText(destination):'';
- $('#journeyHint').textContent=destination?(last?'直线约 '+formatDistance(map.distance(last.coord,destination.coord))+' · '+legAdvice(Math.round(map.distance(last.coord,destination.coord))):'先前往起点，抵达后打卡'):'';
- $('#homeNavigate').hidden=!destination;$('#homeCheckin').hidden=!destination;$('#undoLast').hidden=!last;
+ $('#nextAddress').textContent=destination?`${destination['区域']}区 · ${ticketAddress(destination)}`:'这一程，辛苦了。打卡记录已保存。';
+ $('#journeyNextName').classList.toggle('medium-name',destination?.['楼盘名称'].length===8);
+ $('#journeyNextName').classList.toggle('long-name',destination?.['楼盘名称'].length>8);
+ $('#nextAddress').classList.toggle('long-address',$('#nextAddress').textContent.length>19);
+ const gate=$('#nextGate');
+ if(destination && destination['门的方位']?.startsWith('原表未注明')){
+  const note=document.createElement('small');
+  note.textContent=' · 门位请现场核对';
+  gate.replaceChildren(destination['道闸位置'],note);
+ }else gate.textContent=destination?gateText(destination):'';
+ $('#homeNavigate').hidden=!destination;
+ $('#homeCheckin').hidden=!destination;
  layout();
  if(document.body.classList.contains('route-overview'))updateMapCard();
+ return completed.length;
 }
 $('#stampCircles').onclick=e=>{
  const button=e.target.closest('button[data-point]');
@@ -126,12 +169,46 @@ $('#homeCheckin').onclick=()=>{const {next}=journeyState();if(next!==undefined){
 $('#undoLast').onclick=()=>{const {latest}=journeyState();if(latest!==undefined){toggleCheckin(latest)}};
 function focusJourney(){if(!map||!map.getSize().x)return;const {latest,next}=journeyState();if(next===undefined){fit();return}const points=[DATA.find(d=>d.n===next).coord];if(latest!==undefined)points.push(DATA.find(d=>d.n===latest).coord);map.fitBounds(points,{padding:[55,55],maxZoom:17,animate:false})}
 $('#pointSearch').ontoggle=()=>{layout();if(selected===null)fit()};
-document.addEventListener('checkinschange',()=>{
- renderJourney();
- if(!reduced && !document.querySelector('dialog[open]')){
-  const target=document.body.classList.contains('route-overview')?$('#mapDestination'):$('#journeyNext');
-  target.animate?.([{opacity:.4,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:240,easing:'ease-out'});
+// Only play feedback for a new action, never for a restore or a page refresh.
+let inkAnimation;
+function animateJourney({n,checked},count){
+ inkAnimation?.cancel();
+ if(reduced||document.querySelector('dialog[open]'))return;
+ const onMap=document.body.classList.contains('route-overview');
+ const destination=onMap?$('#mapDestination'):$('#nextStop');
+ destination.animate?.([
+  {opacity:.22,transform:`translateX(${checked?14:-14}px)`},
+  {opacity:1,transform:'translateX(0)'}
+ ],{duration:310,easing:'cubic-bezier(.18,.75,.22,1)'});
+ if(!checked||onMap)return;
+ inkAnimation=$('.ticket-seal').animate?.([
+  {opacity:0,transform:'rotate(-15deg) scale(1.65)'},
+  {opacity:1,transform:'rotate(-7deg) scale(.9)',offset:.13},
+  {opacity:1,transform:'rotate(-7deg) scale(1)',offset:.2},
+  {opacity:1,transform:'rotate(-7deg) scale(1)',offset:.8},
+  {opacity:0,transform:'rotate(-7deg) scale(1)'}
+ ],{duration:1250,easing:'ease-out'});
+ const seal=[
+  {opacity:0,transform:'scale(1.65) rotate(-18deg)'},
+  {opacity:1,transform:'scale(.83) rotate(4deg)',offset:.45},
+  {transform:'scale(1.1) rotate(-2deg)',offset:.7},
+  {transform:'scale(1) rotate(0)'}
+ ];
+ const stamp=$(`.stamp-circle[data-point="${n}"] span`);
+ for(const mark of [stamp,$('.last-mark')])mark.animate?.(seal,{duration:390,easing:'ease-out'});
+ stamp.animate?.([
+  {boxShadow:'0 0 0 0 #286ba77a'},
+  {boxShadow:'0 0 0 7px #286ba700'}
+ ],{delay:145,duration:400});
+ if(count%5===0){
+  $('.lights-hint .icon').animate?.([
+   {transform:'scale(.7)'},{transform:'scale(1.45) rotate(20deg)'},{transform:'scale(1)'}
+  ],{duration:550});
  }
+}
+document.addEventListener('checkinschange',event=>{
+ const count=renderJourney();
+ animateJourney(event.detail,count);
  if($('#visitRoute').open)renderVisitRoute();
  if(document.body.classList.contains('route-overview')){
   drawRouteOverlay();
@@ -159,13 +236,8 @@ $('#toggleCard').onclick=()=>{
  if(inOverview)fitRouteOverview();
  else focusMapLeg();
 };
-function dismissFeedback(){
- clearTimeout(joyTimer);
- $('#checkinJoy').hidden=true;
- $('#toast').style.display='none';
-}
 function openFullMap(locate=false){
- dismissFeedback();
+ $('#toast').style.display='none';
  setCardExpanded(true);
  if(!locate&&location.hash!=='#map')history.pushState(null,'','#map');
  selected=null;expanded=false;listView();
@@ -177,7 +249,7 @@ function openFullMap(locate=false){
 $('#previewMap').onclick=()=>openFullMap();
 $('#locateFromHome').onclick=()=>openFullMap(true);
 function returnToJourney(){
- dismissFeedback();
+ $('#toast').style.display='none';
  const url=new URL(location.href);
  if(url.hash==='#map')url.hash='';
  if(url.searchParams.get('preview')==='1')url.searchParams.delete('preview');
@@ -193,23 +265,12 @@ window.addEventListener('hashchange',()=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]')&&document.body.classList.contains('location-mode'))returnToJourney()});
 
-let joyTimer;
-document.addEventListener('checkinschange',event=>{
- clearTimeout(joyTimer);$('#checkinJoy').hidden=true;
- if(!event.detail?.checked||$('#pointDialog').open||document.body.classList.contains('location-mode'))return;
- const d=DATA.find(d=>d.n===event.detail.n),count=journeyState().completed.length;
- $('#joyTitle').textContent='这一站完成啦！';
- $('#joyText').textContent=`${d.n} 号 · ${d['楼盘名称']} · ${count}/20`;
- $('#checkinJoy').hidden=false;$('#toast').style.display='none';
-
- joyTimer=setTimeout(()=>{$('#checkinJoy').hidden=true},1700);
-});
-
 $('#restartJourney').onclick=()=>$('#restartDialog').showModal();
 $('#cancelRestart').onclick=()=>$('#restartDialog').close();
 $('#confirmRestart').onclick=()=>{
  try{localStorage.removeItem(CHECKIN_KEY)}catch{toast('未能清空记录，请检查浏览器存储权限后重试');return}
- checkins={};clearTimeout(joyTimer);$('#checkinJoy').hidden=true;
+ inkAnimation?.cancel();
+ checkins={};
  if(visitRouteLine){map.removeLayer(visitRouteLine);visitRouteLine=null}$('#routeMapNote').hidden=true;
  region='全部';$('#search').value='';$('#restartDialog').close();returnToJourney();renderVisitRoute();toast(`已重新开始，从 ${ROUTE.start} 号出发`);
 };
@@ -229,7 +290,6 @@ let finishReturnFocus=null;
 function showFinishCelebration(){
  const dialog=$('#finishCelebration');if(dialog.open)return;
  finishReturnFocus=document.activeElement;
- clearTimeout(joyTimer);$('#checkinJoy').hidden=true;
  dialog.showModal();$('#closeFinish').focus();
 }
 $('#closeFinish').onclick=()=>$('#finishCelebration').close();
