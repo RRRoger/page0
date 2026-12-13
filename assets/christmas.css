@@ -89,20 +89,20 @@ h1 {font-size:clamp(32px,9.1vw,44px);line-height:1.2;letter-spacing:.035em;color
 #previewMap .icon {width:18px}
 .dashboard {
   margin:-13px auto 0;position:relative;display:grid;gap:14px;
-  max-width:var(--wide);padding:0 var(--edge);
+  max-width:var(--wide);padding:0 var(--edge) calc(20px + var(--safe));
 }
 .ticket,.passport,#mapJourney {border-radius:21px;background:var(--card);box-shadow:var(--lift)}
 .ticket,.passport {min-width:0;padding:7px var(--gutter) var(--gutter)}
-.ticket-intro,.progress-head,.last-line,.map-journey-top,.map-journey-foot,.route-dialog-head,.sheet-top {
+.progress-head,.last-line,.map-journey-top,.map-journey-foot,.route-dialog-head,.sheet-top {
   display:flex;align-items:center;justify-content:space-between;gap:8px;
 }
 .target-label,.where,.advice {display:flex;align-items:center;gap:7px}
-.target-label {font-size:15px;font-weight:700;color:var(--cranberry)}
+.target-label {min-height:36px;font-size:15px;font-weight:700;color:var(--cranberry)}
 .target-label svg {fill:currentColor;width:17px;height:17px;stroke-width:1.6}
-#locateFromHome,#routePlan,#mapOverview,#mapUndo,#undoLast,#sheetAction {
+#routePlan,#mapOverview,#mapUndo,#undoLast,#sheetAction {
   font-size:14px;color:var(--pine);flex:none;gap:5px;padding:0 5px;margin-right:-5px;
 }
-#locateFromHome .icon,#routePlan .icon,#undoLast .icon,#mapUndo .icon {width:17px;height:17px}
+#routePlan .icon,#undoLast .icon,#mapUndo .icon {width:17px;height:17px}
 .destination {width:100%;text-align:left;gap:10px;justify-content:flex-start;min-height:46px;margin:0 0 7px}
 #stopNumber {display:grid;place-items:center;flex:none;width:39px;height:39px;background:var(--ink);color:#fff9e8;border-radius:12px;font-size:22px;font-weight:750}
 .destination strong {font-size:clamp(20px,6vw,26px);font-weight:750;line-height:1.3;text-wrap:pretty}
@@ -115,6 +115,7 @@ h1 {font-size:clamp(32px,9.1vw,44px);line-height:1.2;letter-spacing:.035em;color
   display:grid;grid-template-columns:1fr 1fr;gap:10px;
 }
 .task-actions {
+  grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,2vw,10px);
   position:relative;padding-top:16px;margin-top:16px;
   background:repeating-linear-gradient(90deg,#d8ded4 0 6px,transparent 6px 11px) left top / 100% 1px no-repeat;
 }
@@ -127,8 +128,12 @@ h1 {font-size:clamp(32px,9.1vw,44px);line-height:1.2;letter-spacing:.035em;color
 .primary,.checkin-button,#homeCheckin,#mapCheckin,#closeFinish {
   background:var(--cranberry);color:white;box-shadow:0 2px 0 #9e2027,0 4px 9px #aa2a281b;
 }
-.secondary,#homeNavigate,#mapNavigate {background:var(--mist);color:#075542}
+.secondary,#locateFromHome,#homeNavigate,#mapNavigate {background:var(--mist);color:#075542}
 .task-actions button,.map-journey-actions button,.title-actions button {min-height:50px;font-size:16px;font-weight:650;white-space:nowrap}
+.task-actions button {flex-direction:column;min-height:62px;font-size:clamp(13px,3.75vw,15px);gap:5px}
+#restartJourney {color:var(--sub);background:#f3f5ef;font-weight:550}
+.journey-complete .task-actions {grid-template-columns:1fr 1fr}
+.journey-complete .task-actions button {flex-direction:row;min-height:50px}
 .passport {padding-bottom:6px}
 .progress-head {justify-content:start;gap:10px}
 h2 {font-size:18px;font-weight:700;line-height:1.3}
@@ -147,10 +152,7 @@ h2 {font-size:18px;font-weight:700;line-height:1.3}
 @keyframes stamp {from {transform:scale(1.2)}}
 .last-line {border-top:1px solid var(--hairline);min-height:46px;color:var(--sub);font-size:13px}
 #undoLast {font-size:13px}
-.foot {display:flex;justify-content:center;padding:7px 0 calc(12px + var(--safe))}
-#restartJourney {font-size:14px;color:#61746c;padding:0 10px;font-weight:500}
-#restartJourney svg {width:17px}
-.journey-complete :is(#stopNumber,.where .icon,.gate,.advice,.task-actions,.destination .icon,.map-journey-actions) {display:none}
+.journey-complete :is(#stopNumber,.where .icon,.gate,.advice,.destination .icon,.map-journey-actions) {display:none}
 .journey-complete :is(.destination,.where) {justify-content:center;text-align:center}
 .completion-medal {text-align:center;margin-top:14px;font-size:14px;color:var(--cranberry);font-weight:600}
 .flower-art {width:68px;animation:stamp .36s ease-out}
@@ -158,10 +160,10 @@ h2 {font-size:18px;font-weight:700;line-height:1.3}
   :root {--gutter:14px;--edge:12px}
   .brand {gap:5px;font-size:13px}
   .badge-art {width:21px}
-  #routePlan,#locateFromHome,.advice,.stamp-circle {font-size:13px}
+  #routePlan,.advice,.stamp-circle {font-size:13px}
   .progress-head {gap:6px}
   .progress-head h2 {font-size:16px}
-  .task-actions button,.map-journey-actions button {font-size:15px}
+  .map-journey-actions button {font-size:15px}
   .destination strong {font-size:19px}
   .destination {gap:7px}
   #mapDestination {font-size:15px}
@@ -207,10 +209,9 @@ h2 {font-size:18px;font-weight:700;line-height:1.3}
   .stamp-circle {min-height:45px;font-size:16px}
   .stamp-circle span {width:min(85%,38px)}
   .last-line {min-height:62px;font-size:14px}
-  .foot {padding-top:17px}
   .task-actions {margin-top:20px;padding-top:20px}
   .advice,.where {margin-top:9px;font-size:16px}
-  .task-actions button {min-height:53px;font-size:17px}
+  .task-actions button {min-height:66px}
 }
 
 
